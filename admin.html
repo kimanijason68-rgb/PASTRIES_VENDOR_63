@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PASTRIES VENDOR · Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-cake"></i>
+            <span>PASTRIES VENDOR</span>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#" class="active" data-section="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="#" data-section="products"><i class="fas fa-box"></i> Products</a>
+            <a href="#" data-section="orders"><i class="fas fa-truck"></i> Orders <span class="badge" id="orderBadge">0</span></a>
+            <a href="#" data-section="inventory"><i class="fas fa-warehouse"></i> Inventory</a>
+            <a href="#" data-section="users"><i class="fas fa-users"></i> Users</a>
+            <a href="#" data-section="reports"><i class="fas fa-chart-bar"></i> Reports</a>
+            <a href="#" data-section="notifications"><i class="fas fa-bell"></i> Notifications <span class="badge" id="notifBadge">0</span></a>
+            <a href="#" data-section="comments"><i class="fas fa-comment"></i> Feedback</a>
+            <a href="#" data-section="recovery"><i class="fas fa-key"></i> Recovery</a>
+            <a href="#" data-section="settings"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="toggle-sidebar" id="toggleSidebar" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <span class="clock" id="liveClock">--:--:--</span>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="notif-btn" id="notifPanelBtn" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-dot" id="notifDot" style="display:none;"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== DASHBOARD ===== -->
+        <section class="section active" id="sec-dashboard">
+            <div class="section-title"><i class="fas fa-chart-pie"></i> Dashboard Overview</div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value" id="statProducts">0</div><div class="stat-label">Products</div></div>
+                <div class="stat-card"><div class="stat-value" id="statUsers">0</div><div class="stat-label">Users</div></div>
+                <div class="stat-card"><div class="stat-value" id="statOrdersToday">0</div><div class="stat-label">Orders Today</div></div>
+                <div class="stat-card"><div class="stat-value" id="statPending">0</div><div class="stat-label">Pending Orders</div></div>
+                <div class="stat-card"><div class="stat-value" id="statDelivered">0</div><div class="stat-label">Delivered</div></div>
+                <div class="stat-card"><div class="stat-value" id="statRevenue">KSh 0</div><div class="stat-label">Revenue</div></div>
+                <div class="stat-card"><div class="stat-value" id="statProfit">KSh 0</div><div class="stat-label">Profit</div></div>
+                <div class="stat-card"><div class="stat-value" id="statInventory">0</div><div class="stat-label">Total Stock</div></div>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-container"><h4>📊 Profit Per Hour</h4><canvas id="profitChart"></canvas></div>
+                <div class="chart-container"><h4>📈 Weekly Sales</h4><canvas id="salesChart"></canvas></div>
+                <div class="chart-container" style="grid-column:1/-1;"><h4>🥧 Best Sellers</h4><canvas id="pieChart"></canvas></div>
+            </div>
+            <div class="mt-20">
+                <h4 style="font-weight:600; margin-bottom:12px;">🔄 Recent Activity</h4>
+                <div class="glass" style="padding:16px;" id="recentActivity"></div>
+            </div>
+        </section>
+
+        <!-- ===== PRODUCTS ===== -->
+        <section class="section" id="sec-products">
+            <div class="flex-between mb-12">
+                <div class="section-title"><i class="fas fa-box"></i> Products</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <input type="text" id="productSearch" placeholder="Search..." style="padding:8px 16px; border-radius:10px; border:1px solid var(--glass-border); background:rgba(0,0,0,0.2); color:var(--text-primary); outline:none; width:200px;">
+                    <button class="btn btn-primary" id="addProductBtn"><i class="fas fa-plus"></i> Add Product</button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- ===== ORDERS ===== -->
+        <section class="section" id="sec-orders">
+            <div class="section-title"><i class="fas fa-truck"></i> Orders</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== INVENTORY ===== -->
+        <section class="section" id="sec-inventory">
+            <div class="section-title"><i class="fas fa-warehouse"></i> Inventory</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Product</th><th>Stock</th><th>Status</th><th>Category</th></tr></thead>
+                    <tbody id="inventoryTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== USERS ===== -->
+        <section class="section" id="sec-users">
+            <div class="section-title"><i class="fas fa-users"></i> Users</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Username</th><th>Phone</th><th>County</th><th>Payment</th><th>Registered</th><th>Actions</th></tr></thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== REPORTS ===== -->
+        <section class="section" id="sec-reports">
+            <div class="section-title"><i class="fas fa-chart-bar"></i> Reports</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+                <button class="btn btn-sm btn-primary" data-report="today">Today</button>
+                <button class="btn btn-sm btn-outline" data-report="week">This Week</button>
+                <button class="btn btn-sm btn-outline" data-report="month">This Month</button>
+                <button class="btn btn-sm btn-outline" data-report="year">This Year</button>
+                <button class="btn btn-sm btn-outline" data-report="all">All Time</button>
+                <button class="btn btn-sm btn-success" id="exportPDF"><i class="fas fa-file-pdf"></i> PDF</button>
+                <button class="btn btn-sm btn-success" id="exportExcel"><i class="fas fa-file-excel"></i> Excel</button>
+            </div>
+            <div class="glass" style="padding:20px;" id="reportContent">
+                <p class="text-muted">Select a period to view report</p>
+            </div>
+        </section>
+
+        <!-- ===== NOTIFICATIONS ===== -->
+        <section class="section" id="sec-notifications">
+            <div class="section-title"><i class="fas fa-bell"></i> Notifications</div>
+            <div id="notificationsList"></div>
+        </section>
+
+        <!-- ===== COMMENTS/FEEDBACK ===== -->
+        <section class="section" id="sec-comments">
+            <div class="section-title"><i class="fas fa-comment"></i> Customer Feedback</div>
+            <div id="commentsList"></div>
+        </section>
+
+        <!-- ===== RECOVERY ===== -->
+        <section class="section" id="sec-recovery">
+            <div class="section-title"><i class="fas fa-key"></i> Password Recovery</div>
+            <div id="recoveryList"></div>
+        </section>
+
+        <!-- ===== SETTINGS ===== -->
+        <section class="section" id="sec-settings">
+            <div class="section-title"><i class="fas fa-cog"></i> Settings</div>
+            <div class="glass" style="padding:24px; max-width:600px;">
+                <div class="form-group"><label>Site Name</label><input type="text" id="settingSiteName" value="PASTRIES VENDOR" /></div>
+                <div class="form-group"><label>Currency</label><input type="text" id="settingCurrency" value="KSh" /></div>
+                <div class="form-group"><label>Delivery Fee</label><input type="number" id="settingDeliveryFee" value="50" /></div>
+                <div class="form-group"><label>VAT (%)</label><input type="number" id="settingVAT" value="0" /></div>
+                <button class="btn btn-primary" id="saveSettingsBtn"><i class="fas fa-save"></i> Save Settings</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== NOTIFICATION PANEL ===== -->
+    <div class="notif-panel" id="notifPanel">
+        <div class="panel-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="panel-close" id="notifPanelClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="notifPanelList"></div>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

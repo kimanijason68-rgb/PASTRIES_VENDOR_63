@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PASTRIES VENDOR · Customer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-cake"></i>
+            <span>PASTRIES VENDOR</span>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#" class="active" data-section="home"><i class="fas fa-home"></i> Home</a>
+            <a href="#" data-section="products"><i class="fas fa-box"></i> Products</a>
+            <a href="#" data-section="cart"><i class="fas fa-shopping-cart"></i> Cart <span class="badge" id="cartBadge">0</span></a>
+            <a href="#" data-section="orders"><i class="fas fa-truck"></i> My Orders</a>
+            <a href="#" data-section="history"><i class="fas fa-history"></i> Purchase History</a>
+            <a href="#" data-section="profile"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" data-section="complaints"><i class="fas fa-comment"></i> Complaints</a>
+            <a href="#" data-section="faq"><i class="fas fa-question-circle"></i> FAQ</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="toggle-sidebar" id="toggleSidebar" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 id="pageTitle">Home</h2>
+            </div>
+            <div class="header-right">
+                <span class="clock" id="liveClock">--:--:--</span>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="notif-btn" id="notifPanelBtn" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-dot" id="notifDot" style="display:none;"></span>
+                </button>
+                <button class="btn btn-sm btn-primary" id="loginBtn" style="display:none;">Login</button>
+                <button class="btn btn-sm btn-outline" id="registerBtn" style="display:none;">Register</button>
+                <span id="userGreeting" style="display:none; font-weight:500;">Hi, <span id="usernameDisplay"></span></span>
+            </div>
+        </header>
+
+        <!-- ===== HOME ===== -->
+        <section class="section active" id="sec-home">
+            <div class="section-title"><i class="fas fa-home"></i> Welcome to PASTRIES VENDOR</div>
+            <div class="slideshow" id="slideshow">
+                <div class="slide"><h3>🍰 Fresh Pastries Daily</h3><p>Delicious treats baked with love.</p></div>
+                <div class="slide"><h3>🎉 Special Offer</h3><p>Buy 2 Get 1 Free on Croissants!</p></div>
+                <div class="slide"><h3>🚚 Free Delivery</h3><p>On orders over KSh 1000.</p></div>
+            </div>
+            <div class="mt-20">
+                <h4 style="font-weight:600; margin-bottom:12px;">🔥 Featured Pastries</h4>
+                <div class="products-grid" id="featuredGrid"></div>
+            </div>
+        </section>
+
+        <!-- ===== PRODUCTS ===== -->
+        <section class="section" id="sec-products">
+            <div class="flex-between mb-12">
+                <div class="section-title"><i class="fas fa-box"></i> All Products</div>
+                <input type="text" id="productSearch" placeholder="Search..." style="padding:8px 16px; border-radius:10px; border:1px solid var(--glass-border); background:rgba(0,0,0,0.2); color:var(--text-primary); outline:none; width:200px;">
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- ===== CART ===== -->
+        <section class="section" id="sec-cart">
+            <div class="section-title"><i class="fas fa-shopping-cart"></i> Your Cart</div>
+            <div id="cartContent">
+                <div id="cartItems"></div>
+                <div class="glass" style="padding:20px; margin-top:16px;">
+                    <div class="flex-between"><span>Subtotal</span><span id="cartSubtotal">KSh 0.00</span></div>
+                    <div class="flex-between"><span>Delivery Fee</span><span id="cartDelivery">KSh 50.00</span></div>
+                    <div class="flex-between"><span>VAT (0%)</span><span id="cartVAT">KSh 0.00</span></div>
+                    <div class="flex-between" style="font-weight:700; font-size:20px; border-top:1px solid var(--glass-border); padding-top:12px; margin-top:8px;">
+                        <span>Grand Total</span><span id="cartGrandTotal">KSh 0.00</span>
+                    </div>
+                    <button class="btn btn-primary btn-block mt-12" id="checkoutBtn">Proceed to Checkout</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ORDERS (Tracking) ===== -->
+        <section class="section" id="sec-orders">
+            <div class="section-title"><i class="fas fa-truck"></i> My Orders</div>
+            <div id="ordersList"></div>
+        </section>
+
+        <!-- ===== PURCHASE HISTORY ===== -->
+        <section class="section" id="sec-history">
+            <div class="section-title"><i class="fas fa-history"></i> Purchase History</div>
+            <div id="historyList"></div>
+        </section>
+
+        <!-- ===== PROFILE ===== -->
+        <section class="section" id="sec-profile">
+            <div class="section-title"><i class="fas fa-user"></i> My Profile</div>
+            <div class="glass" style="padding:24px; max-width:600px;">
+                <div class="form-group"><label>Username</label><input type="text" id="profileUsername" disabled /></div>
+                <div class="form-group"><label>Phone</label><input type="text" id="profilePhone" /></div>
+                <div class="form-group"><label>County</label><input type="text" id="profileCounty" /></div>
+                <div class="form-group"><label>Specific Location</label><input type="text" id="profileLocation" /></div>
+                <div class="form-group"><label>Profile Picture URL</label><input type="text" id="profilePicture" /></div>
+                <div class="form-group"><label>Payment Method</label>
+                    <select id="profilePayment"><option>MPESA</option><option>KCB</option><option>Equity</option><option>Other</option></select>
+                </div>
+                <div class="form-group"><label>New Password (leave blank to keep)</label><input type="password" id="profilePassword" /></div>
+                <button class="btn btn-primary" id="updateProfileBtn"><i class="fas fa-save"></i> Update Profile</button>
+            </div>
+        </section>
+
+        <!-- ===== COMPLAINTS ===== -->
+        <section class="section" id="sec-complaints">
+            <div class="section-title"><i class="fas fa-comment"></i> Submit Feedback</div>
+            <div class="glass" style="padding:24px; max-width:600px;">
+                <div class="form-group"><label>Type</label>
+                    <select id="complaintType"><option value="complaint">Complaint</option><option value="suggestion">Suggestion</option><option value="feedback">Feedback</option><option value="comment">Comment</option></select>
+                </div>
+                <div class="form-group"><label>Message</label><textarea id="complaintMessage" rows="4"></textarea></div>
+                <button class="btn btn-primary" id="submitComplaintBtn"><i class="fas fa-paper-plane"></i> Submit</button>
+            </div>
+            <div class="mt-20">
+                <h4 style="font-weight:600;">Your Previous Feedback</h4>
+                <div id="userCommentsList"></div>
+            </div>
+        </section>
+
+        <!-- ===== FAQ ===== -->
+        <section class="section" id="sec-faq">
+            <div class="section-title"><i class="fas fa-question-circle"></i> Help Center</div>
+            <div class="glass" style="padding:20px;">
+                <div class="faq-item open">
+                    <div class="question"><span>How do I register?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer">Click the Register button, fill in your details, and submit. You'll be logged in automatically.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="question"><span>How to place an order?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer">Browse products, add to cart, go to cart, and click Checkout. Confirm your details and payment.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="question"><span>Payment options?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer">We support MPESA, KCB, Equity, and Other. MPESA STK Push is available during checkout.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="question"><span>Delivery process?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer">After order confirmation, we prepare and deliver. You can track your order status in "My Orders".</div>
+                </div>
+                <div class="faq-item">
+                    <div class="question"><span>Forgot password?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer">Click "Forgot Password" on the login modal. We'll send a recovery request to the admin.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="question"><span>How to contact admin?</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="answer">Use the Complaints section to send a message. Admin will reply promptly.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== NOTIFICATION PANEL ===== -->
+    <div class="notif-panel" id="notifPanel">
+        <div class="panel-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="panel-close" id="notifPanelClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="notifPanelList"></div>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
